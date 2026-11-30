@@ -26,9 +26,11 @@ a `public/newsletter/manifest.json` wskazuje bieżące wydanie.
 | 2026-11-04 | **Laptopy HP — zakupy przed końcem roku** (układ jak rejestratory 19.10, bez urządzenia tygodnia; EliteBook 6 G1ah 16″ i 6 G1a 14″, dostępność w ZUP Łódź, wzmianka o HP Dock G6, monitorach i akcesoriach HP) | /kategoria/laptopy | ZAPLANOWANE ręcznie 03.11 — **środa 04.11 9:00**, plik `2026-11-04-laptopy-hp-koniec-roku.html`, UTM `laptopy-hp-2026-11`, hero `las-laptopy-hp-mgla-anim.gif` (laptopy na omszałym kamieniu, poranna mgła i promienie słońca; wybrane z 4 próbek zamiast wachlarza, który wyglądał na wklejony). ID maili w `scheduled-2026-11-04.json`. Rezerwacja w `newsletter_sends` blokuje przycisk — **nie zatwierdzać testówki**. |
 | termin do ustalenia | **Uchwyty samochodowe RAM Mounts** (zestawy do Zebra EM45, Zebra TC27, Galaxy Tab Active5, Galaxy XCover6 Pro oraz X-Grip do smartfonów) | /kategoria/uchwyty-samochodowe | PRZYGOTOWANE 21.10 — plik `2026-10-27-uchwyty-ram-mounts.html` (data w nazwie robocza), testówka wysłana Jakubowi. Strona kategorii i 5 kart produktów czekają na akceptację. Termin wysyłki ustala Jakub; `manifest.json` NIE wskazuje tego wydania. |
 | 2026-11-23 | Zebra TC27 (kompaktowy rejestrator leśniczego) | /produkt/zebra-tc27 | wydanie gotowe (2026-11-23-zebra-tc27.html) |
-| 2026-11-30 | Unitech PA768 (rejestrator — alternatywa dla Zebry i Honeywella) | /produkt/unitech-pa768 | propozycja — do akceptacji |
+| 2026-11-30 | Unitech PA768 (rejestrator — alternatywa dla Zebry i Honeywella) | /produkt/unitech-pa768 | wydanie gotowe (2026-11-30-unitech-pa768.html) |
 | 2026-12-07 | M3 Mobile SL20+ (rejestrator z wbudowaną drukarką, alternatywna marka) | /produkt/m3-sl20 | propozycja — do akceptacji |
 | 2026-12-14 | Honeywell CT40XP (kompaktowy terminal z ekranem Full HD, alternatywa w ofercie Honeywell) | /produkt/honeywell-ct40xp | propozycja — do akceptacji |
+| 2026-12-21 | Datalogic Memor 17 (rejestrator terenowy — alternatywna marka, niedawno wprowadzona do oferty) | /produkt/datalogic-memor-17 | propozycja — do akceptacji |
+| 2026-12-28 | Zebra TC501 (rejestrator — nowość z umowy ZUP Łódź NH.271.51.2026 z 02.11.2026) | /produkt/zebra-tc501 | propozycja — do akceptacji |
 
 Kolejne pozycje dopisuje Jakub albo Claude — utrzymywać minimum 3 tygodnie zapasu.
 
@@ -138,3 +140,26 @@ Kolejne pozycje dopisuje Jakub albo Claude — utrzymywać minimum 3 tygodnie za
   miniaturę `epson-ds730n_small.png` (zmiana rozmiaru istniejącego zdjęcia produktu, nie nowa
   grafika). W kolejce zostały tylko 2 przyszłe pozycje z datą (Unitech PA768 30.11, M3 Mobile
   SL20+ 07.12), więc dopisałem jedną propozycję na zapas: Honeywell CT40XP (14.12).
+- **2026-11-30** — wydanie Unitech PA768 zbudowane na bazie Zebra TC27 (ostatnie wydanie w
+  standardowym formacie „urządzenie tygodnia"), z dwoma odstępstwami od standardu wynikającymi
+  z materiałów dostępnych w repo (nie zmyślałem, pracowałem z tym, co jest): w `public/` istnieje
+  tylko **jedno** zdjęcie produktu (`pa768_1.png`, 800×1200) — galeria pokazuje jedno zdjęcie
+  zamiast czterech, tak jak w poprzednich wydaniach z ograniczonym materiałem. Przeskalowałem je
+  (ImageMagick `convert`, maks. 800 px) do `public/newsletter/pa768_1.png` (533×800). Cena:
+  karta produktu (`app/produkt/unitech-pa768/page.tsx`) nie ma pola ceny i w `data/oferty-skladnicy.ts`
+  nie ma wpisu dla tego slugu (na żywej stronie produkt obecnie nie pokazuje sekcji z ceną) — ale
+  w repo istnieje realny druk zamówienia ZUP Łódź (`oferty-zrodla/Oferta na Rejestrator
+  UnitechPA768_03.2026.docx`, aktualny od 10.03.2026), z ceną pakietową 3103 zł netto za
+  urządzenie z dodatkową kartą micro SD 64 GB, ładowarką sieciową i samochodową oraz dostawą
+  i serwisem TAKMA. Użyłem tej ceny wprost (analogicznie do poprzednich wydań, które też korzystały
+  z realnych ofert ZUP Łódź spoza samej karty produktu), a nie wariantu „Wycena indywidualna" —
+  jeśli Jakub uważa, że przy braku wpisu w `oferty-skladnicy.ts` powinien to być wariant „Wycena
+  indywidualna", proszę o korektę przed akceptacją testówki w poniedziałek. Hero zostawiłem jako
+  istniejący plik `las-em45-anim.gif` (leśniczy z urządzeniem terenowym — tematycznie pasuje do
+  terminala), podmieniłem tylko alt-text, zgodnie z precedensem z poprzednich wydań. Specyfikacja
+  (7 wierszy) wzięta wprost z karty produktu. Do tile „z poprzedniego wydania" (Zebra TC27)
+  dorobiłem miniaturę `tc27_small.png` (przycięcie do kwadratu 60×60 z istniejącego zdjęcia
+  produktu, nie nowa grafika). W kolejce zostały tylko 2 przyszłe pozycje z datą (M3 Mobile SL20+
+  07.12, Honeywell CT40XP 14.12), więc dopisałem dwie propozycje na zapas: Datalogic Memor 17
+  (21.12) i Zebra TC501 (28.12) — obie mają karty produktu w repo, dane do wydań jeszcze nie
+  zweryfikowane szczegółowo.
