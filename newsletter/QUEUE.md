@@ -29,14 +29,39 @@ a `public/newsletter/manifest.json` wskazuje bieżące wydanie.
 | 2026-11-30 | Unitech PA768 (rejestrator — alternatywa dla Zebry i Honeywella) | /produkt/unitech-pa768 | **WSTRZYMANE 30.11** — PA768 nie ma w ofercie ZUP Łódź od 12.11, a wydanie podaje cenę 3103 zł i „Zamów w ZUP Łódź”. Nie wysyłać. Manifest wskazuje wydanie z drukarką kart Magicard 300. |
 | 2026-12-01 9:00 | **Drukarka kart PVC Magicard 300 Duo** (bez cen i bez terminów, linki do takma.com.pl; Zebra ZC300 odpadła 30.11 decyzją Jakuba) | takma.com.pl/produkt/magicard-300 | ZAPLANOWANE 30.11 na wt. 01.12 9:00 (temat „Drukarka kart Magicard 300 | TAKMA”); przygotowane 30.11 na polecenie Jakuba — plik `2026-12-01-magicard-300.html` (data w nazwie robocza), UTM `magicard-300-2026-12`. Hero 30.11 (druga poprawka po testówce): `magicard-las-anim.gif` (600×450, 910 kB): Magicard 300 na omszałym pniu w lesie, ujęcie 3/4 z drugiej strony niż zdjęcie zestawu (wzór: zdjęcie Jakuba z widocznym prawym bokiem), drukarka na środku kadru, w tacy czyste karty, obok dwie karty ze znakiem LP (zmniejszone w kodzie do skali); drukarka i karty nieruchome, promienie słońca i pył w smugach z kodu (pętla 4 s, 48 klatek). Pod tekstem zdjęcie zestawu `magicard-300-zestaw.jpg` na całą kolumnę w niskim kadrze (536×252): drukarka, taśma i karty w rzędzie, wygenerowane w gpt_image_2_5 21:9 ze zdjęcia producenta. Nagłówek: „Drukarka kart Magicard 300 Duo”, bez nadtytułu. Pod zdjęciem zestawu wyróżniony blok „Bezpłatny program Magicard HUB” (zwarty: pudełko `magicard-hub-box.png` 72 px, jeden akapit, bez linku „Pobierz”; pudełko i tak prowadzi do strony programu na takma.com.pl); zdanie o HUB usunięte z leadu. Blok CTA bez nagłówka i bez linii „Zestaw startowy…”, zdanie o stronie produktu 20 px. Pod kategoriami banery jak w poprzednich wydaniach: Zebra TC501 (z wydania 17.11) i Apple. W treści bez informacji o styczniu (nieoficjalne). Manifest wskazuje to wydanie, `bulkAt` wt. 01.12 9:00. |
 | 2026-12-07 | M3 Mobile SL20+ (rejestrator z wbudowaną drukarką, alternatywna marka) | /produkt/m3-sl20 | wydanie gotowe (2026-12-07-m3-sl20.html) |
-| 2026-12-14 | Honeywell CT40XP (kompaktowy terminal z ekranem Full HD, alternatywa w ofercie Honeywell) | /produkt/honeywell-ct40xp | propozycja — do akceptacji |
+| 2026-12-14 | Honeywell CT40XP (kompaktowy terminal z ekranem Full HD, alternatywa w ofercie Honeywell) | /produkt/honeywell-ct40xp | wydanie gotowe (2026-12-14-honeywell-ct40xp.html) |
 | 2026-12-21 | Datalogic Memor 17 (rejestrator terenowy — alternatywna marka, niedawno wprowadzona do oferty) | /produkt/datalogic-memor-17 | propozycja — do akceptacji |
 | 2026-12-28 | Zebra TC501 (rejestrator — nowość z umowy ZUP Łódź NH.271.51.2026 z 02.11.2026) | /produkt/zebra-tc501 | propozycja — do akceptacji |
+| 2027-01-04 | Unitech EA660 (terminal z większym ekranem 6″ FHD+ — alternatywa w ofercie Unitech) | /produkt/unitech-ea660 | propozycja — do akceptacji |
+| 2027-01-11 | Honeywell CT32 (rejestrator terenowy — alternatywna marka w ofercie Honeywell) | /produkt/honeywell-ct32 | propozycja — do akceptacji |
 
 Kolejne pozycje dopisuje Jakub albo Claude — utrzymywać minimum 3 tygodnie zapasu.
 
 ## Problemy
 
+- **2026-12-14** — wydanie Honeywell CT40XP zbudowane na bazie M3 Mobile SL20+ (ostatnie wydanie w
+  standardowym formacie „urządzenie tygodnia"; nowszy plik w `editions/`, `2026-12-01-magicard-300.html`,
+  ma inny układ bez galerii/specyfikacji/ceny, więc nie nadawał się na bazę layoutu, zgodnie z
+  precedensem z poprzednich przebiegów), z jednym odstępstwem od standardu wynikającym z materiałów
+  dostępnych w repo (nie zmyślałem, pracowałem z tym, co jest): w `public/` istnieje tylko **jedno**
+  zdjęcie produktu (`ct40xp_1.png`, 800×1200) — galeria pokazuje jedno zdjęcie zamiast czterech, tak jak
+  w poprzednich wydaniach z ograniczonym materiałem. Przeskalowałem je (Python/PIL, maks. 800 px) do
+  `public/newsletter/ct40xp_1.png` (533×800). Hero zostawiłem jako istniejący plik `las-em45-anim.gif`
+  (leśniczy z rejestratorem w terenie — tematycznie pasuje do terminala), bez zmiany alt-textu (ogólny
+  opis pasuje do każdego rejestratora, jak w poprzednich wydaniach). Specyfikacja (7 wierszy) wzięta
+  wprost z karty produktu (`app/produkt/honeywell-ct40xp/page.tsx`); pole „Skaner" uzupełniłem opisem
+  „kody 1D i 2D, klawisze skanowania po bokach obudowy" na podstawie treści karty (sekcja „why") oraz
+  druku zamówienia ZUP Łódź, bo karta nie podaje konkretnego modelu modułu skanującego. Cena: w repo
+  nie ma wpisu dla tego slugu w `data/oferty-skladnicy.ts`, ale w `oferty-zrodla/Oferta na Rejestrator
+  Honeywell CT40XP_23.03.2026.docx` jest aktualny (od 21.03.2026, „do odwołania") druk zamówienia ZUP
+  Łódź z ceną pakietową 5575 zł netto za urządzenie z dodatkową kartą micro SD 64 GB oraz ładowarką
+  sieciową i samochodową w zestawie — użyłem jej wprost (analogicznie do poprzednich wydań opartych na
+  realnych ofertach ZUP Łódź spoza `oferty-skladnicy.ts`, np. PA768 30.11), a nie wariantu „Wycena
+  indywidualna". Do tile „z poprzedniego wydania" (M3 Mobile SL20+) dorobiłem miniaturę `sl20_small.png`
+  (przycięcie do kwadratu 60×60 z istniejącego zdjęcia produktu, nie nowa grafika). W kolejce zostały
+  tylko 2 przyszłe pozycje z datą (Datalogic Memor 17 21.12, Zebra TC501 28.12), więc dopisałem dwie
+  propozycje na zapas: Unitech EA660 (04.01.2027) i Honeywell CT32 (11.01.2027) — obie mają karty
+  produktu w repo, dane do wydań jeszcze nie zweryfikowane szczegółowo.
 - **2026-09-14** — wpis nieaktualny: wstrzymane wydanie Samsunga zostało przebudowane
   i zaplanowane na środę 23.09. Manifest wskazuje już to wydanie.
 - **2026-09-21** — w tabeli nie ma wiersza z dzisiejszą datą (poniedziałek). Wiersz HP
