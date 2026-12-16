@@ -119,7 +119,7 @@ const data: ProductData = {
   ],
   pricing: {
     heading: 'Cennik i prowizje',
-    main: { k: 'Zakup urządzenia', v: '1 799 zł', unit: 'netto' },
+    main: { k: 'Zakup urządzenia', v: '1 899 zł', unit: 'netto' },
     rows: [
       { k: 'Abonament za terminal', v: '39 zł netto / mies.' },
       { k: 'Opłata autoryzacyjna i raportowanie do KAS', v: '0 zł' },

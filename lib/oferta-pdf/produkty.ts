@@ -34,7 +34,7 @@ export const PRODUKTY_OFERTY: Record<string, ProduktOferty> = {
     nazwa: 'Posnet Pospay 2',
     opis:
       'W cenie: 24 miesiące gwarancji na urządzenie (standard producenta to 12 miesięcy), fiskalizacja, dostawa, szkolenie i integracja z rejestratorami. Przeglądy ustawowe co 2 lata rozliczane są osobno.',
-    cenaNetto: 179_900,
+    cenaNetto: 189_900,
     abonament: {
       nazwa: 'Abonament za terminal płatniczy',
       cenaNetto: 3_900,
