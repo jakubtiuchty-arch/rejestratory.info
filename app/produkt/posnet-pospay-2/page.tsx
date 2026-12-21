@@ -189,6 +189,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-tryb-drukarkowy.webp',
       body: 'Jak przełączyć urządzenie w tryb drukarkowy, w którym pracuje jako drukarka fiskalna, a sprzedaż prowadzona jest z aplikacji Leśnik+ na rejestratorze.',
     },
+    {
+      youtubeId: 'u8jxHhPOhbI',
+      title: 'Połączenie z siecią Wi-Fi',
+      duration: '0:53',
+      poster: '/filmy/posnet-pospay-2-wifi.webp',
+      body: 'Jak włączyć Wi-Fi w ustawieniach urządzenia i połączyć je ze swoją siecią. Wi-Fi to zalecana forma łączności urządzenia.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
