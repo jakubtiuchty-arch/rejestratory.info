@@ -196,6 +196,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-wifi.webp',
       body: 'Jak włączyć Wi-Fi w ustawieniach urządzenia i połączyć je ze swoją siecią. Wi-Fi to zalecana forma łączności urządzenia.',
     },
+    {
+      youtubeId: 'stNra-Jzi5k',
+      title: 'Połączenie z rejestratorem przez Bluetooth',
+      duration: '1:35',
+      poster: '/filmy/posnet-pospay-2-bluetooth.webp',
+      body: 'Jak sparować urządzenie z rejestratorem Zebra TC501 przez Bluetooth. Na liście urządzeń rejestratora należy wybrać nazwę leśnictwa nadaną urządzeniu podczas fiskalizacji.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
