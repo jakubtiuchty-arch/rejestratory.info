@@ -101,6 +101,17 @@ export type Pricing = {
   note?: string
 }
 
+export type Film = {
+  /** id filmu na YouTube, np. 'vafZJmoS1Bk' */
+  youtubeId: string
+  title: string
+  /** długość filmu, np. '1:14' */
+  duration: string
+  /** plakat w public/ (własna miniatura filmu); domyślnie miniatura z YouTube */
+  poster?: string
+  body?: string
+}
+
 export type ProductData = {
   /** slug używany w id pozycji zapytania, np. 'zebra-em45' */
   slug: string
@@ -137,6 +148,10 @@ export type ProductData = {
   timeline?: Timeline
   /** cennik urządzenia i prowizje od transakcji */
   pricing?: Pricing
+  /** filmy instruktażowe z YouTube — sekcja „Filmy” */
+  films?: Film[]
+  filmsHeading?: string
+  filmsLead?: string
   /** przycisk „Pobierz ofertę w PDF” w bloku cennika — produkt musi być
    *  opisany w lib/oferta-pdf/produkty.ts pod tym samym slugiem */
   ofertaPdf?: boolean
@@ -1173,6 +1188,69 @@ const CenaWSkrocie = ({ oferty }: { oferty: OfertaZUP[] }) => {
 
 type Section = { id: string; label: string }
 
+/* -------------------------------------------------------------------------- */
+/*  Filmy instruktażowe                                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Do kliknięcia pokazujemy sam plakat. Odtwarzacz YouTube (wersja nocookie)
+ * ładuje się dopiero po kliknięciu, żeby karta nie pobierała skryptów YouTube
+ * i nie wysyłała do niego zapytań przy samym wejściu.
+ */
+const FilmKafelek = ({ film }: { film: Film }) => {
+  const [gra, setGra] = useState(false)
+  const plakat = film.poster ?? `https://i.ytimg.com/vi/${film.youtubeId}/maxresdefault.jpg`
+
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
+      <div className="relative aspect-video bg-[#0A1B12]">
+        {gra ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${film.youtubeId}?autoplay=1&rel=0&cc_load_policy=1&cc_lang_pref=pl&hl=pl`}
+            title={film.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="absolute inset-0 h-full w-full"
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setGra(true)}
+            aria-label={`Odtwórz film: ${film.title}`}
+            className="group absolute inset-0 h-full w-full"
+          >
+            <img src={plakat} alt="" loading="lazy" className="h-full w-full object-cover" />
+            <span className="absolute inset-0 grid place-items-center">
+              <span className="grid h-16 w-16 place-items-center rounded-full bg-[#A8F000] shadow-lg shadow-black/30 transition duration-200 group-hover:scale-110">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="ml-1 h-7 w-7 fill-[#0A1B12]">
+                  <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.98-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14Z" />
+                </svg>
+              </span>
+            </span>
+            <span className="absolute bottom-3 right-3 rounded-md bg-black/75 px-2 py-0.5 font-mono text-xs text-white">
+              {film.duration}
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="p-5">
+        <h3 className="font-semibold text-stone-900">{film.title}</h3>
+        {film.body && <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{film.body}</p>}
+        <a
+          href={`https://youtu.be/${film.youtubeId}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-emerald-700 hover:text-emerald-800"
+        >
+          Otwórz w YouTube
+          <img src={ICON.strzalkaUkos} alt="" className="h-4 w-4 mix-blend-multiply" />
+        </a>
+      </figcaption>
+    </figure>
+  )
+}
+
 const SectionNav = ({ sections }: { sections: Section[] }) => {
   const [active, setActive] = useState(sections[0].id)
 
@@ -1284,6 +1362,7 @@ export default function ProductPage({ data }: { data: ProductData }) {
     ...(data.timeline
       ? [{ id: 'wdrozenie', label: data.timeline.navLabel ?? 'Wdrożenie' }]
       : []),
+    ...(data.films?.length ? [{ id: 'filmy', label: 'Filmy' }] : []),
     { id: 'specyfikacja', label: 'Specyfikacja' },
     ...(oferty.length > 0 ? [{ id: 'ceny', label: 'Ceny' }] : []),
     ...(data.hideService ? [] : [{ id: 'service-section', label: 'Serwis' }]),
@@ -1679,6 +1758,26 @@ export default function ProductPage({ data }: { data: ProductData }) {
       </section>
 
       {data.timeline && <Wdrozenie timeline={data.timeline} />}
+
+      {/* ---------------------------------------------------------------- */}
+      {/*  Filmy instruktażowe (opcjonalne)                                */}
+      {/* ---------------------------------------------------------------- */}
+      {data.films && data.films.length > 0 && (
+        <section id="filmy" className="container mx-auto scroll-mt-16 px-4 py-16">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-emerald-700">Instrukcje wideo</p>
+            <h2 className="mt-2 text-3xl font-bold tracking-tight text-stone-900">
+              {data.filmsHeading ?? 'Filmy instruktażowe'}
+            </h2>
+            {data.filmsLead && <p className="mt-3 text-stone-600">{data.filmsLead}</p>}
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {data.films.map((f) => (
+              <FilmKafelek key={f.youtubeId} film={f} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ---------------------------------------------------------------- */}
       {/*  Specyfikacja                                                    */}

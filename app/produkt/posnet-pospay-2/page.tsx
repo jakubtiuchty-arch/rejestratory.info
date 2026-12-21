@@ -158,6 +158,24 @@ const data: ProductData = {
       { icon: ICON.kalendarz, title: 'Przeglądy', note: 'ustawowe co 2 lata' },
     ],
   },
+  // filmy na kanale youtube.com/@RejestratoryInfoPL, miniatury w public/filmy (21.12.2026)
+  filmsLead: 'Krótkie filmy z lektorem i napisami pokazują krok po kroku, co nacisnąć na urządzeniu.',
+  films: [
+    {
+      youtubeId: 'vafZJmoS1Bk',
+      title: 'Aktywacja aplikacji płatniczej',
+      duration: '1:14',
+      poster: '/filmy/posnet-pospay-2-aktywacja.webp',
+      body: 'Pierwsze uruchomienie płatności: wybór formy łączności i pobranie konfiguracji terminala. Zalecamy połączenie przez Wi-Fi.',
+    },
+    {
+      youtubeId: 'rUM2o5XEngA',
+      title: 'Wpisanie kodu autoryzacji drukarki',
+      duration: '1:00',
+      poster: '/filmy/posnet-pospay-2-kod-autoryzacji.webp',
+      body: 'Gdzie sprawdzić, na ile dni drukarka jest jeszcze autoryzowana, i jak wpisać kod, który ją odblokowuje lub wydłuża czas jej pracy.',
+    },
+  ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
   related: [
