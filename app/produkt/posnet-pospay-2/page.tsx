@@ -182,6 +182,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-repozytorium.webp',
       body: 'Urządzenie wyłączone bezpośrednio po sprzedaży może nie przesłać danych do repozytorium. Po każdym raporcie dobowym i miesięcznym należy połączyć się z repozytorium ręcznie.',
     },
+    {
+      youtubeId: 'CNtZd0l143U',
+      title: 'Zmiana trybu kasowego na tryb drukarkowy',
+      duration: '1:21',
+      poster: '/filmy/posnet-pospay-2-tryb-drukarkowy.webp',
+      body: 'Jak przełączyć urządzenie w tryb drukarkowy, w którym pracuje jako drukarka fiskalna, a sprzedaż prowadzona jest z aplikacji Leśnik+ na rejestratorze.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
