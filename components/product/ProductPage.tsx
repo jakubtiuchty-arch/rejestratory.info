@@ -1771,7 +1771,7 @@ export default function ProductPage({ data }: { data: ProductData }) {
             </h2>
             {data.filmsLead && <p className="mt-3 text-stone-600">{data.filmsLead}</p>}
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div className={`mt-10 grid grid-cols-1 gap-6 md:grid-cols-2${data.films.length >= 3 ? ' lg:grid-cols-3' : ''}`}>
             {data.films.map((f) => (
               <FilmKafelek key={f.youtubeId} film={f} />
             ))}

@@ -175,6 +175,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-kod-autoryzacji.webp',
       body: 'Gdzie sprawdzić, na ile dni drukarka jest jeszcze autoryzowana, i jak wpisać kod, który ją odblokowuje lub wydłuża czas jej pracy.',
     },
+    {
+      youtubeId: 'vtq_-iZqNmg',
+      title: 'Ręczne wysłanie danych do repozytorium',
+      duration: '1:28',
+      poster: '/filmy/posnet-pospay-2-repozytorium.webp',
+      body: 'Urządzenie wyłączone bezpośrednio po sprzedaży może nie przesłać danych do repozytorium. Po każdym raporcie dobowym i miesięcznym należy połączyć się z repozytorium ręcznie.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
