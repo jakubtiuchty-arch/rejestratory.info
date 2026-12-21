@@ -30,7 +30,7 @@ a `public/newsletter/manifest.json` wskazuje bieżące wydanie.
 | 2026-12-01 9:00 | **Drukarka kart PVC Magicard 300 Duo** (bez cen i bez terminów, linki do takma.com.pl; Zebra ZC300 odpadła 30.11 decyzją Jakuba) | takma.com.pl/produkt/magicard-300 | ZAPLANOWANE 30.11 na wt. 01.12 9:00 (temat „Drukarka kart Magicard 300 | TAKMA”); przygotowane 30.11 na polecenie Jakuba — plik `2026-12-01-magicard-300.html` (data w nazwie robocza), UTM `magicard-300-2026-12`. Hero 30.11 (druga poprawka po testówce): `magicard-las-anim.gif` (600×450, 910 kB): Magicard 300 na omszałym pniu w lesie, ujęcie 3/4 z drugiej strony niż zdjęcie zestawu (wzór: zdjęcie Jakuba z widocznym prawym bokiem), drukarka na środku kadru, w tacy czyste karty, obok dwie karty ze znakiem LP (zmniejszone w kodzie do skali); drukarka i karty nieruchome, promienie słońca i pył w smugach z kodu (pętla 4 s, 48 klatek). Pod tekstem zdjęcie zestawu `magicard-300-zestaw.jpg` na całą kolumnę w niskim kadrze (536×252): drukarka, taśma i karty w rzędzie, wygenerowane w gpt_image_2_5 21:9 ze zdjęcia producenta. Nagłówek: „Drukarka kart Magicard 300 Duo”, bez nadtytułu. Pod zdjęciem zestawu wyróżniony blok „Bezpłatny program Magicard HUB” (zwarty: pudełko `magicard-hub-box.png` 72 px, jeden akapit, bez linku „Pobierz”; pudełko i tak prowadzi do strony programu na takma.com.pl); zdanie o HUB usunięte z leadu. Blok CTA bez nagłówka i bez linii „Zestaw startowy…”, zdanie o stronie produktu 20 px. Pod kategoriami banery jak w poprzednich wydaniach: Zebra TC501 (z wydania 17.11) i Apple. W treści bez informacji o styczniu (nieoficjalne). Manifest wskazuje to wydanie, `bulkAt` wt. 01.12 9:00. |
 | 2026-12-07 | M3 Mobile SL20+ (rejestrator z wbudowaną drukarką, alternatywna marka) | /produkt/m3-sl20 | wydanie gotowe (2026-12-07-m3-sl20.html) |
 | 2026-12-14 | Honeywell CT40XP (kompaktowy terminal z ekranem Full HD, alternatywa w ofercie Honeywell) | /produkt/honeywell-ct40xp | wydanie gotowe (2026-12-14-honeywell-ct40xp.html) |
-| 2026-12-21 | Datalogic Memor 17 (rejestrator terenowy — alternatywna marka, niedawno wprowadzona do oferty) | /produkt/datalogic-memor-17 | propozycja — do akceptacji |
+| 2026-12-21 | Datalogic Memor 17 (rejestrator terenowy — alternatywna marka, niedawno wprowadzona do oferty) | /produkt/datalogic-memor-17 | wydanie gotowe (2026-12-21-datalogic-memor-17.html) |
 | 2026-12-28 | Zebra TC501 (rejestrator — nowość z umowy ZUP Łódź NH.271.51.2026 z 02.11.2026) | /produkt/zebra-tc501 | propozycja — do akceptacji |
 | 2027-01-04 | Unitech EA660 (terminal z większym ekranem 6″ FHD+ — alternatywa w ofercie Unitech) | /produkt/unitech-ea660 | propozycja — do akceptacji |
 | 2027-01-11 | Honeywell CT32 (rejestrator terenowy — alternatywna marka w ofercie Honeywell) | /produkt/honeywell-ct32 | propozycja — do akceptacji |
@@ -39,6 +39,27 @@ Kolejne pozycje dopisuje Jakub albo Claude — utrzymywać minimum 3 tygodnie za
 
 ## Problemy
 
+- **2026-12-21** — wydanie Datalogic Memor 17 zbudowane na bazie Honeywell CT40XP (ostatnie wydanie w
+  standardowym formacie „urządzenie tygodnia"), z dwoma odstępstwami od standardu wynikającymi z
+  materiałów dostępnych w repo (nie zmyślałem, pracowałem z tym, co jest): w `public/` istnieje tylko
+  **jedno** zdjęcie produktu (`memor17_1.png`, 800×1200) — galeria pokazuje jedno zdjęcie zamiast
+  czterech, tak jak w poprzednich wydaniach z ograniczonym materiałem. Przeskalowałem je (Python/PIL,
+  maks. 800 px) do `public/newsletter/memor17_1.png` (533×800). Cena: w repo nie ma wpisu dla tego
+  slugu w `data/oferty-skladnicy.ts`, karta produktu (`app/produkt/datalogic-memor-17/page.tsx`) nie
+  podaje ceny, i w `oferty-zrodla/` nie ma żadnego druku zamówienia dla Memor 17 — użyłem wariantu
+  „Wycena indywidualna" (jak w wydaniach Apple), przeniesionego na zielony motyw standardowego
+  wydania, z CTA „Zapytaj o wycenę" prowadzącym na maila takma@takma.com.pl. Hero zostawiłem jako
+  istniejący plik `las-em45-anim.gif` (leśniczy z rejestratorem w terenie — tematycznie pasuje do
+  Memor 17), podmieniłem tylko alt-text, zgodnie z precedensem z poprzednich wydań. Specyfikacja
+  (7 wierszy) wzięta wprost z karty produktu. Do tile „z poprzedniego wydania" (Honeywell CT40XP)
+  dorobiłem miniaturę `ct40xp_small.png` (przycięcie do kwadratu 60×60 z istniejącego zdjęcia produktu,
+  nie nowa grafika). Baner „Rejestrator leśniczego" zostawiłem jako Zebra EM45 (ten sam co w bazie
+  layoutu). W kolejce są 3 przyszłe pozycje z datą (Zebra TC501 28.12, Unitech EA660 04.01.2027,
+  Honeywell CT32 11.01.2027) — zapas zachowany, nie dopisywałem nowych propozycji. Uwaga: w
+  `public/newsletter/` istnieje już plik `datalogic-memor-17-kafel.png` (420×450) — pochodzi z
+  wcześniejszego przygotowania wydania Zebra TC501 (commit „baner ToF…") i jest przeznaczony na tile
+  „z poprzedniego wydania" w przyszłotygodniowym wydaniu TC501, nie na dzisiejszą galerię — nie
+  użyłem go tutaj.
 - **2026-12-14** — wydanie Honeywell CT40XP zbudowane na bazie M3 Mobile SL20+ (ostatnie wydanie w
   standardowym formacie „urządzenie tygodnia"; nowszy plik w `editions/`, `2026-12-01-magicard-300.html`,
   ma inny układ bez galerii/specyfikacji/ceny, więc nie nadawał się na bazę layoutu, zgodnie z
