@@ -210,6 +210,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-reset.webp',
       body: 'Jak ponownie uruchomić zawieszone urządzenie. Na boku, nad gniazdem zasilacza, znajduje się mały przycisk: należy przytrzymać go przez około 5 sekund, a urządzenie wyłączy się i po chwili uruchomi ponownie.',
     },
+    {
+      youtubeId: 'x1fh3k5r2SY',
+      title: 'Zakładanie rolki papieru',
+      duration: '0:59',
+      poster: '/filmy/posnet-pospay-2-papier.webp',
+      body: 'Jak założyć rolkę papieru w trzech krokach. Rolkę należy włożyć tak, aby strona termoczuła papieru przylegała do głowicy drukującej. Jeśli rolka zostanie włożona odwrotnie, urządzenie wykona wydruk, ale na papierze nic się nie pojawi.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
