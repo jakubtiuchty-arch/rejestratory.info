@@ -203,6 +203,13 @@ const data: ProductData = {
       poster: '/filmy/posnet-pospay-2-bluetooth.webp',
       body: 'Jak sparować urządzenie z rejestratorem Zebra TC501 przez Bluetooth. Na liście urządzeń rejestratora należy wybrać nazwę leśnictwa nadaną urządzeniu podczas fiskalizacji.',
     },
+    {
+      youtubeId: 'MA1kDZ1PY38',
+      title: 'Reset urządzenia, które przestało reagować',
+      duration: '0:42',
+      poster: '/filmy/posnet-pospay-2-reset.webp',
+      body: 'Jak ponownie uruchomić zawieszone urządzenie. Na boku, nad gniazdem zasilacza, znajduje się mały przycisk: należy przytrzymać go przez około 5 sekund, a urządzenie wyłączy się i po chwili uruchomi ponownie.',
+    },
   ],
   // w module przeglądów model zapisywany jest bez „2” — to ten sam sprzęt
   usedBy: { device: 'Posnet Pospay' },
