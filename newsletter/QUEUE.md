@@ -31,14 +31,44 @@ a `public/newsletter/manifest.json` wskazuje bieżące wydanie.
 | 2026-12-07 | M3 Mobile SL20+ (rejestrator z wbudowaną drukarką, alternatywna marka) | /produkt/m3-sl20 | wydanie gotowe (2026-12-07-m3-sl20.html) |
 | 2026-12-14 | Honeywell CT40XP (kompaktowy terminal z ekranem Full HD, alternatywa w ofercie Honeywell) | /produkt/honeywell-ct40xp | wydanie gotowe (2026-12-14-honeywell-ct40xp.html) |
 | 2026-12-21 | Datalogic Memor 17 (rejestrator terenowy — alternatywna marka, niedawno wprowadzona do oferty) | /produkt/datalogic-memor-17 | wydanie gotowe (2026-12-21-datalogic-memor-17.html) |
-| 2026-12-28 | Zebra TC501 (rejestrator — nowość z umowy ZUP Łódź NH.271.51.2026 z 02.11.2026) | /produkt/zebra-tc501 | propozycja — do akceptacji |
+| 2026-12-28 | Zebra TC501 (rejestrator — nowość z umowy ZUP Łódź NH.271.51.2026 z 02.11.2026) | /produkt/zebra-tc501 | wydanie gotowe (2026-12-28-zebra-tc501.html) |
 | 2027-01-04 | Unitech EA660 (terminal z większym ekranem 6″ FHD+ — alternatywa w ofercie Unitech) | /produkt/unitech-ea660 | propozycja — do akceptacji |
 | 2027-01-11 | Honeywell CT32 (rejestrator terenowy — alternatywna marka w ofercie Honeywell) | /produkt/honeywell-ct32 | propozycja — do akceptacji |
+| 2027-01-18 | Newland MT95 Kambur Pro III (rejestrator leśniczego ze skanerem, bateria 5100 mAh hot-swap, 6/64 GB — alternatywna marka, wymieniony jako powiązany produkt na karcie Zebra TC501) | /produkt/newland-mt95 | propozycja — do akceptacji |
+| 2027-01-25 | Honeywell EDA52 (kompaktowy terminal do codziennych zadań, 5,5″ HD, 4/64 GB, IP67 — tańsza alternatywa w ofercie Honeywell) | /produkt/honeywell-eda52 | propozycja — do akceptacji |
 
 Kolejne pozycje dopisuje Jakub albo Claude — utrzymywać minimum 3 tygodnie zapasu.
 
 ## Problemy
 
+- **2026-12-28** — wydanie Zebra TC501 zbudowane na bazie Datalogic Memor 17 (ostatnie wydanie w
+  standardowym formacie „urządzenie tygodnia"), z jednym odstępstwem od standardu: w `public/`
+  istnieją tylko **dwa** zdjęcia produktu (`tc501_1.png`, `tc501_2.png`, 800×1200) — galeria pokazuje
+  dwa zdjęcia obok siebie zamiast czterech. Przeskalowałem je (Python/PIL, maks. 800 px) do
+  `public/newsletter/tc501_1.png` i `tc501_2.png` (533×800 każde). Hero zostawiłem jako istniejący
+  plik `las-em45-anim.gif` (leśniczy z rejestratorem w terenie — tematycznie pasuje do TC501),
+  bez zmiany alt-textu, zgodnie z precedensem z poprzednich wydań. Specyfikacja (7 wierszy) wzięta
+  wprost z karty produktu (`app/produkt/zebra-tc501/page.tsx`); zamiast wiersza „Sieć" wybrałem
+  „Czujnik ToF" — to główna, unikalna cecha tego modelu (karta ją wymienia jako jeden z czterech
+  highlightów), istotniejsza niż standardowe parametry łączności. Cena: w repo nie ma wpisu dla tego
+  slugu w `data/oferty-skladnicy.ts`, ale w `formularze-zrodla/zup-lodz-umowa-NH.271.51.2026.json`
+  jest realna cena z umowy ZUP Łódź NH.271.51.2026 („cenyZup": 8758 zł netto za samo urządzenie,
+  „W zestawie" z kartą produktu potwierdza, że bateria 5000 mAh, ładowarka sieciowa, ładowarka
+  samochodowa, dodatkowa karta pamięci i gwarancja 24 miesiące są już wliczone) — użyłem jej wprost,
+  analogicznie do wydań opartych na realnych ofertach ZUP Łódź spoza `oferty-skladnicy.ts` (np.
+  CT40XP, PA768). CTA prowadzi do `https://zup.lodz.lasy.gov.pl/rejestratory`, tak jak w wydaniu
+  CT40XP, bo TC501 to też pozycja z tej samej umowy. Do tile „z poprzedniego wydania" (Datalogic
+  Memor 17) dorobiłem miniaturę `memor17_small.png` (kwadratowy wycinek 60×60 z istniejącego zdjęcia
+  produktu, nie nowa grafika); opis tile bez ceny, bo Memor 17 miał wariant „Wycena indywidualna"
+  (ten sam precedens co tile Unitech PA768 w wydaniu M3 SL20 07.12). Uwaga: pliki
+  `zebra-tc501-kafel.png` i `tc501-banner.jpg` w `public/newsletter/` pochodzą z wcześniejszego
+  wydania „Nowe urządzenia w ZUP Łódź" (17.11, commit „baner ToF…") i są w innym formacie (kafel
+  140×150 do siatki wielu urządzeń, baner 280×250 do bocznej kolumny) — nie nadawały się do
+  standardowej galerii tego wydania, więc zbudowałem nowe zdjęcia galerii z `tc501_1.png`/`tc501_2.png`
+  zamiast nich. W kolejce zostały tylko 2 przyszłe pozycje z datą (Unitech EA660 04.01.2027,
+  Honeywell CT32 11.01.2027), więc dopisałem dwie propozycje na zapas: Newland MT95 Kambur Pro III
+  (18.01.2027, wymieniony jako powiązany produkt na samej karcie TC501) i Honeywell EDA52
+  (25.01.2027) — obie mają karty produktu w repo, dane do wydań jeszcze nie zweryfikowane szczegółowo.
 - **2026-12-21** — wydanie Datalogic Memor 17 zbudowane na bazie Honeywell CT40XP (ostatnie wydanie w
   standardowym formacie „urządzenie tygodnia"), z dwoma odstępstwami od standardu wynikającymi z
   materiałów dostępnych w repo (nie zmyślałem, pracowałem z tym, co jest): w `public/` istnieje tylko
